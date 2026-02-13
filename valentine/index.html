@@ -1,0 +1,406 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>for you ❤️</title>
+
+    <style>
+
+        /* ================= НАСТРОЙКИ ================= */
+        :root {
+            --bg-color: #9e0022;
+            --heart-color: #ffd6e0;
+            --cupid-color: rgba(255,255,255,0.15);
+            --arrow-color: gold;
+            --envelope-color: #ffffff;
+            --flap-color: #f3d9df;
+            --photo-width: 45%;
+            --scroll-bg: #f5e6c8;
+            --scroll-text: #5a2a27;
+            --button-bg: white;
+            --button-text: #9e0022;
+            --heart-size: 22px;
+            --cupid-size: 90px;
+            --arrow-size: 40px;
+            --envelope-width: 360px;
+            --envelope-height: 220px;
+            --scroll-width: 600px;
+            --text-size: 18px;
+        }
+        /* ================================================= */
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: serif;
+            background: radial-gradient(circle at center, #c4002f 0%, #6b0017 80%);
+            
+        }
+        @keyframes shimmer {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Общий экран */
+        section {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 1;
+        }
+
+            section.active {
+                display: flex;
+            }
+
+        /* Сердечки */
+        .heart {
+            position: absolute;
+            font-size: var(--heart-size);
+            color: var(--heart-color);
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+
+        /* Купидоны */
+        .cupid {
+            position: absolute;
+            width: 90px;
+            pointer-events: none;
+        }
+
+        .float {
+            animation: float1 6s ease-in-out infinite;
+        }
+
+        .float2 {
+            animation: float2 8s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes float2 {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-25px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* Стрелы */
+        .arrow {
+            position: fixed;
+            font-size: 60px;
+            color: gold;
+            opacity: 0.8;
+        }
+
+            /* левая */
+            .arrow.left {
+                animation: arcLeft 10s linear infinite;
+            }
+
+            /* правая */
+            .arrow.right {
+                animation: arcRight 12s linear infinite;
+            }
+
+        @keyframes arcLeft {
+            0% {
+                transform: translate(-200px, 600px) rotate(-20deg);
+            }
+
+            50% {
+                transform: translate(50vw, 100px) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(110vw, 600px) rotate(20deg);
+            }
+        }
+
+        @keyframes arcRight {
+            0% {
+                transform: translate(110vw, 600px) rotate(20deg);
+            }
+
+            50% {
+                transform: translate(50vw, 120px) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(-200px, 600px) rotate(-20deg);
+            }
+        }
+
+        
+
+        /* Конверт */
+        .envelope-wrapper {
+            width: var(--envelope-width);
+            height: var(--envelope-height);
+            position: relative;
+            cursor: pointer;
+            animation: floatEnvelope 5s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        @keyframes floatEnvelope {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .envelope {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #ffffff, #f2f2f2);
+            border-radius: 8px;
+            position: absolute;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4), 0 0 20px rgba(255,255,255,0.4);
+        }
+        .flap {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #f8dce3, #eec5cf);
+            position: absolute;
+            transform-origin: top;
+            transition: transform 1s ease;
+            clip-path: polygon(0 0, 100% 0, 50% 60%);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+
+        .open .flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Фото */
+        .photo {
+            width: var(--photo-width);
+            border-radius: 15px;
+            margin-top: 20px;
+            transition: opacity .5s;
+        }
+
+        /* Свиток */
+        .scroll {
+            width: var(--scroll-width);
+            background: var(--scroll-bg);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 40px rgba(0,0,0,.5);
+            color: hotpink;
+            font-size: var(--text-size);
+            white-space: pre-line;
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 1.5s ease;
+        }
+
+            .scroll.open {
+                transform: scaleY(1);
+            }
+
+        /* Кнопки */
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: var(--button-bg);
+            color: orchid;
+            cursor: pointer;
+        }
+        .bg-glow {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(255,80,120,0.35), transparent 70%);
+            animation: glow 4s ease-in-out infinite;
+            pointer-events: none;
+            z-index: -1; /* ВАЖНО */
+        }
+
+        @keyframes glow {
+            0% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.6;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Купидоны -->
+    <img src="images/cupid1.png" class="cupid float" style="top:15%; left:8%;">
+    <img src="images/cupid2.png" class="cupid float2" style="top:18%; right:10%;">
+
+    <!-- Стрелы -->
+    <div class="arrow left" style="bottom:30px;">➵</div>
+    <div class="arrow left" style="bottom:80px;">➵</div>
+    <div class="arrow left" style="bottom:150px;">➵</div>
+
+    <div class="arrow right" style="bottom:60px;">↢</div>
+    <div class="arrow right" style="bottom:120px;">↢</div>
+    <div class="arrow right" style="bottom:200px;">↢</div>
+
+    <!-- Экран 1 -->
+    <section id="screen1" class="active">
+        <div class="envelope-wrapper" onclick="openEnvelope(this)">
+            <div class="envelope"></div>
+            <div class="flap"></div>
+        </div>
+    </section>
+
+    <!-- Экран 2 -->
+    <section id="screen2">
+        <img id="photo" class="photo" src="images/1.jpg">
+        <button onclick="nextPhoto()">next➤</button>
+        <button onclick="showFinal()">моему Патрику ❤️</button>
+    </section>
+
+    <!-- Экран 3 -->
+    <section id="screen3">
+        <div id="scroll" class="scroll">
+            <p id="typedText"></p>
+        </div>
+    </section>
+
+    <audio id="music" src="music.mp3"></audio>
+
+    <script>
+
+        /* Музыка */
+        document.body.addEventListener("click", () => {
+            document.getElementById("music").play().catch(() => { });
+        }, { once: true });
+
+        /* Сердечки */
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+
+        /* Конверт */
+        function openEnvelope(el) {
+            el.classList.add("open");
+            setTimeout(() => {
+                switchScreen("screen1", "screen2");
+            }, 1000);
+        }
+
+        function switchScreen(a, b) {
+            document.getElementById(a).classList.remove("active");
+            document.getElementById(b).classList.add("active");
+        }
+
+        /* Фото */
+        let current = 1;
+        function nextPhoto() {
+            current++;
+            if (current > 10) current = 1;
+            let img = document.getElementById("photo");
+            img.style.opacity = 0;
+            setTimeout(() => {
+                img.src = "images/" + current + ".jpg";
+                img.style.opacity = 1;
+            }, 300);
+        }
+
+        /* Финал */
+        function showFinal() {
+            switchScreen("screen2", "screen3");
+            setTimeout(() => {
+                document.getElementById("scroll").classList.add("open");
+                typeText();
+            }, 500);
+        }
+
+        /* Печатающийся текст */
+        let message = `Слезы мои поцелуями пряча,забрал всю печаль
+                    И лишил темноты...
+                    Затянулись все шрамы и наконец появилось чувство теплоты
+                    Шли дни, недели, месяца, года...
+                    Как странно что теперь мы муж - жена
+                    Вчера гуляли в парке под дождем
+                    И думали что время подождет
+                    Красная лента обвила наши плечи и выпускной был не вечен
+                    Но знаешь не страшны ни время, темнота
+                    Жизнь без тебя страшнее для меня
+                    Дни,
+                    Недели,
+                    Месяца,
+                    Разлука это просто ерунда
+                    Я знаю что у нас любовь сильна, прошу ты только жди меня
+                    А я найду тебя у выхода Аэропорта.`;
+        let i = 0;
+        function typeText() {
+            if (i < message.length) {
+                document.getElementById("typedText").innerHTML += message.charAt(i);
+                i++;
+                setTimeout(typeText, 40);
+            }
+        }
+
+    </script>
+    <div class="bg-glow"></div>
+</body>
+</html>
